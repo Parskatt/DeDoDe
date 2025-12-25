@@ -69,12 +69,13 @@ def estimate_pose(kpts0, kpts1, K0, K1, norm_thresh, conf=0.99999):
 
 def get_grid(B,H,W, device = get_best_device()):
     x1_n = torch.meshgrid(
-    *[
-        torch.linspace(
-            -1 + 1 / n, 1 - 1 / n, n, device=device
-        )
-        for n in (B, H, W)
-    ]
+        *[
+            torch.linspace(
+                -1 + 1 / n, 1 - 1 / n, n, device=device
+            )
+            for n in (B, H, W)
+        ],
+        indexing = "ij",
     )
     x1_n = torch.stack((x1_n[2], x1_n[1]), dim=-1).reshape(B, H * W, 2)
     return x1_n
@@ -217,7 +218,8 @@ def get_gt_warp(depth1, depth2, T_1to2, K1, K2, depth_interpolation_mode = 'bili
                     -1 + 1 / n, 1 - 1 / n, n, device=depth1.device
                 )
                 for n in (B, H, W)
-            ]
+            ],
+            indexing = "ij",
         )
         x1_n = torch.stack((x1_n[2], x1_n[1]), dim=-1).reshape(B, H * W, 2)
         mask, x2 = warp_kpts(
@@ -670,7 +672,7 @@ def homog_transform(Homog, x):
     return y
 
 def get_homog_warp(Homog, H, W, device = get_best_device()):
-    grid = torch.meshgrid(torch.linspace(-1+1/H,1-1/H,H, device = device), torch.linspace(-1+1/W,1-1/W,W, device = device))
+    grid = torch.meshgrid(torch.linspace(-1+1/H,1-1/H,H, device = device), torch.linspace(-1+1/W,1-1/W,W, device = device), indexing = "ij")
     
     x_A = torch.stack((grid[1], grid[0]), dim = -1)[None]
     x_A_to_B = homog_transform(Homog, x_A)

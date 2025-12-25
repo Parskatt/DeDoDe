@@ -9,6 +9,7 @@
 #   https://github.com/rwightman/pytorch-image-models/tree/master/timm/models/vision_transformer.py
 
 import logging
+import warnings
 
 from torch import Tensor
 from torch import nn
@@ -22,7 +23,7 @@ try:
 
     XFORMERS_AVAILABLE = True
 except ImportError:
-    logger.warning("xFormers not available")
+    warnings.warn("xFormers not available")
     XFORMERS_AVAILABLE = False
 
 

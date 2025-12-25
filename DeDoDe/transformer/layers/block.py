@@ -10,6 +10,7 @@
 
 import logging
 from typing import Callable, List, Any, Tuple, Dict
+import warnings
 
 import torch
 from torch import nn, Tensor
@@ -29,7 +30,7 @@ try:
 
     XFORMERS_AVAILABLE = True
 except ImportError:
-    logger.warning("xFormers not available")
+    warnings.warn("xFormers not available")
     XFORMERS_AVAILABLE = False
 
 

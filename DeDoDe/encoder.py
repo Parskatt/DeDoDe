@@ -6,7 +6,10 @@ import torchvision.models as tvm
 class VGG19(nn.Module):
     def __init__(self, pretrained=False, amp = False, amp_dtype = torch.float16) -> None:
         super().__init__()
-        self.layers = nn.ModuleList(tvm.vgg19_bn(pretrained=pretrained).features[:40])
+        vgg_kwargs = {}
+        if not pretrained:
+            vgg_kwargs["weights"] = None
+        self.layers = nn.ModuleList(tvm.vgg19_bn(**vgg_kwargs).features[:40])
         # Maxpool layers: 6, 13, 26, 39
         self.amp = amp
         self.amp_dtype = amp_dtype
@@ -25,12 +28,15 @@ class VGG19(nn.Module):
 class VGG(nn.Module):
     def __init__(self, size = "19", pretrained=False, amp = False, amp_dtype = torch.float16) -> None:
         super().__init__()
+        vgg_kwargs = {}
+        if not pretrained:
+            vgg_kwargs["weights"] = None
         if size == "11":
-            self.layers = nn.ModuleList(tvm.vgg11_bn(pretrained=pretrained).features[:22])
+            self.layers = nn.ModuleList(tvm.vgg11_bn(**vgg_kwargs).features[:22])
         elif size == "13": 
-            self.layers = nn.ModuleList(tvm.vgg13_bn(pretrained=pretrained).features[:28])
+            self.layers = nn.ModuleList(tvm.vgg13_bn(**vgg_kwargs).features[:28])
         elif size == "19": 
-            self.layers = nn.ModuleList(tvm.vgg19_bn(pretrained=pretrained).features[:40])
+            self.layers = nn.ModuleList(tvm.vgg19_bn(**vgg_kwargs).features[:40])
         # Maxpool layers: 6, 13, 26, 39
         self.amp = amp
         self.amp_dtype = amp_dtype
